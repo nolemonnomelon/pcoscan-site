@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCOScan — Symptom relief, one scan at a time</title>
+<meta name="description" content="Point your camera at any meal, label, or supplement — get a 0–100 PCOS-Safe Score in seconds, personalized to your symptoms.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#33202B; --sub:#7A6570; --faint:#A58F9B;
+    --rose:#FF7BAC; --rose-dim:#D65E8C;
+    --bg:#FFF7F9; --blush:#FFE9F1; --card:#FFFFFF; --line:#F1DCE4; --inset:#FBECF1;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  header{padding:20px 0}
+  .nav{display:flex;justify-content:space-between;align-items:center}
+  .lockup{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .lockup img{width:34px;height:34px;border-radius:9px}
+  .lockup span{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:24px}
+  .nav nav{display:flex;gap:22px}
+  .nav nav a{color:var(--sub);text-decoration:none;font-size:14.5px;font-weight:600}
+  .nav nav a:hover{color:var(--rose-dim)}
+
+  .hero{background:linear-gradient(180deg,var(--blush),var(--bg) 85%);border-radius:28px;margin-top:8px;padding:64px 24px 0;overflow:hidden}
+  .hero-grid{display:flex;gap:48px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto}
+  .hero-copy{flex:1 1 380px;max-width:480px;padding-bottom:64px}
+  .hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(34px,5vw,46px);line-height:1.18;text-wrap:balance}
+  .hero h1 b{font-weight:700}
+  .hero p{color:var(--sub);font-size:18px;margin-top:18px;max-width:44ch}
+  .cta-row{display:flex;gap:14px;align-items:center;margin-top:30px;flex-wrap:wrap}
+  .store-pill{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#FFF7F9;border-radius:999px;padding:13px 24px;text-decoration:none;font-weight:600;font-size:15.5px}
+  .store-pill small{display:block;font-size:11px;font-weight:500;opacity:.75;line-height:1.1;text-align:left}
+  .store-pill .apple{font-size:22px;line-height:1}
+  .quiet{color:var(--faint);font-size:13.5px}
+  .phone{flex:0 0 auto;width:min(300px,72vw);margin-bottom:-70px}
+  .phone .bezel{background:#141015;border-radius:44px;padding:10px;box-shadow:0 24px 60px rgba(92,35,64,.25)}
+  .phone img{display:block;width:100%;border-radius:36px}
+
+  section{padding:72px 0 0}
+  h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:30px;text-wrap:balance}
+  .sect-sub{color:var(--sub);margin-top:8px;max-width:58ch}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+  .card{background:var(--card);border-radius:20px;padding:26px;box-shadow:0 2px 10px rgba(92,35,64,.07)}
+  .card .em{font-size:26px}
+  .card h3{font-size:17px;margin-top:12px}
+  .card p{color:var(--sub);font-size:15px;margin-top:8px}
+  .card .tagline{display:inline-block;margin-top:14px;background:var(--inset);color:var(--rose-dim);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700}
+
+  .trust{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;color:var(--sub);font-size:14.5px;max-width:640px}
+  .trust b{color:var(--ink)}
+
+  #support .card{max-width:560px}
+  #support a{color:var(--rose-dim);font-weight:700;text-decoration:none}
+
+  footer{margin-top:88px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--faint);font-size:13.5px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .foot nav{display:flex;gap:18px}
+  .foot a{color:var(--sub);text-decoration:none;font-weight:600}
+  .foot a:hover{color:var(--rose-dim)}
+  .disclaimer{margin-top:14px;max-width:70ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="nav">
+      <a class="lockup" href="/"><img src="assets/icon.png" alt="PCOScan logo"><span>PCOScan</span></a>
+      <nav>
+        <a href="#support">Support</a>
+        <a href="https://api.pcoscan.health/legal/privacy">Privacy</a>
+        <a href="https://api.pcoscan.health/legal/terms">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Symptom relief, <b>one scan at a time.</b></h1>
+        <p>Point your camera at any meal, label, or supplement — get a 0–100 PCOS-Safe Score in seconds, personalized to your symptoms, your goal, and your cycle.</p>
+        <div class="cta-row">
+          <a class="store-pill" href="#support" aria-label="Coming soon to the App Store"><span class="apple">&#63743;</span><small>Coming soon on the<br><span style="font-size:15px;font-weight:700">App Store</span></small></a>
+          <span class="quiet">iPhone first · Android next</span>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="bezel"><img src="assets/screen.png" alt="PCOScan results screen showing a PCOS-Safe Score of 85 for a grilled chicken bowl"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2>Know what feeds your symptoms — and what calms them.</h2>
+    <p class="sect-sub">You know the 2am spiral: googling “is oat milk bad for PCOS” for the hundredth time, getting a hundred different answers. PCOScan ends it.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="em">📸</span>
+        <h3>A score, then the why</h3>
+        <p>Every scan breaks down into blood-sugar impact, hormones &amp; inflammation, and additives &amp; disruptors — explained in plain words, with an evidence tag behind every answer.</p>
+        <span class="tagline">Guideline · RCT · Meta-analysis</span>
+      </div>
+      <div class="card">
+        <span class="em">🤍</span>
+        <h3>Never just “avoid it”</h3>
+        <p>Every low score comes with a better swap — same craving, same shelf, kinder to your loop. Nothing is forbidden here, and nothing gets you shamed.</p>
+        <span class="tagline">Absolution, not restriction</span>
+      </div>
+      <div class="card">
+        <span class="em">🌙</span>
+        <h3>Proof, not memory</h3>
+        <p>Symptoms logged in 30 seconds a day, cycles drawn as orbits — never predictions — and it all becomes a pattern a doctor can actually read.</p>
+        <span class="tagline">Bring it to the appointment</span>
+      </div>
+    </div>
+    <div class="trust"><b>No miracle cures. No affiliate links.</b> PCOScan does not diagnose or treat PCOS — it organizes your daily choices so you and your doctor can see what’s really going on.</div>
+  </section>
+
+  <section id="support">
+    <h2>Support</h2>
+    <p class="sect-sub">Questions, bugs, or something a scan got wrong — we read everything.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Email us</h3>
+        <p>Write to <a href="mailto:jfleming@nolemon.app">jfleming@nolemon.app</a> and we’ll get back to you within 2 business days.</p>
+        <p style="margin-top:10px">Something off with a result? You can also flag it right on the result screen in the app — flags go straight to rubric review.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <span>© 2026 NoLemon NoMelon · PCOScan</span>
+      <nav>
+        <a href="#support">Support</a>
+        <a href="https://api.pcoscan.health/legal/privacy">Privacy Policy</a>
+        <a href="https://api.pcoscan.health/legal/terms">Terms of Use</a>
+      </nav>
+    </div>
+    <p class="disclaimer">PCOScan is not a medical device and does not provide medical advice, diagnosis, or treatment. Always consult a qualified health provider about your condition.</p>
+  </footer>
+</div>
+</body>
+</html>
